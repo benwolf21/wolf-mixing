@@ -434,7 +434,7 @@ footer a{color:var(--muted)}
           <option>Session individuelle</option>
         </select>
       </label>
-      <label>Parle-moi du projet<textarea id="f-about" placeholder="The song, the sound you want, where it’s at, who it’s for"></textarea></label>
+      <label>Parle-moi du projet<textarea id="f-about" placeholder="Décris le morceau, le son recherché, l’avancement du projet et le public visé."></textarea></label>
       <label>Lien vers une démo ou un morceau <small>(facultatif)</small><input id="f-link" type="url"></label>
       <div class="row2">
         <label>Budget <small>(facultatif)</small><input id="f-budget"></label>
@@ -442,7 +442,7 @@ footer a{color:var(--muted)}
       </div>
       <button class="btn" type="submit">Envoyer</button>
     </form>
-    <div class="fb" id="fallback" hidden><p>Ton appli e-mail devrait s’ouvrir avec le message pré-rempli. Sinon, utilise l’un de ces choix :</p><div class="fbrow"><a class="btn line sm" id="fb-gmail" target="_blank" rel="noopener">Ouvrir dans Gmail</a><button class="btn line sm" id="fb-copy" type="button">Copier le message</button><a class="fbmail" href="mailto:producedbywolf@gmail.com">producedbywolf@gmail.com</a></div><textarea id="fb-text" readonly aria-label="Ton message"></textarea></div>
+    <div class="fb" id="fallback" hidden><p>Ton appli e-mail devrait s’ouvrir avec le message pré-rempli. Sinon, utilise l’un de ces choix :</p><div class="fbrow"><a class="btn line sm" id="fb-gmail" target="_blank" rel="noopener">Ouvrir dans Gmail</a><button class="btn line sm" id="fb-copy" type="button">Copier le message</button><a class="fbmail" href="mailto:producedbywolf@gmail.com">producedbywolf@gmail.com</a></div><p role="status" id="copy-status"></p><textarea id="fb-text" readonly aria-label="Ton message"></textarea></div>
   </section>
 
   <section id="faq">
@@ -479,7 +479,6 @@ footer a{color:var(--muted)}
       for(var i=0;i<sel.options.length;i++){if(sel.options[i].text.indexOf(v.split(' ')[0])===0){sel.selectedIndex=i}}
     });
   });
-  document.getElementById('fb-copy').addEventListener('click',function(){var t=document.getElementById('fb-text');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}this.textContent='Copied'});
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   window.renderBeats=function(list){
     var sec=document.getElementById('beats'),grid=document.getElementById('beatgrid');
@@ -525,5 +524,6 @@ footer a{color:var(--muted)}
   });
 })();
 </script>
+<script src="copy-message.js"></script>
 </body>
 </html>
