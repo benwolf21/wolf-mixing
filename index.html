@@ -202,7 +202,6 @@ footer a{color:var(--muted)}
   .song .num{grid-column:2;grid-row:1}
   .song .plat{grid-column:1/-1;grid-row:4;margin-top:8px;justify-self:start;flex-wrap:wrap}
   .song b{font-size:18px}
-  .menu{left:0;right:auto}
 }
 @media(max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){
@@ -219,7 +218,6 @@ footer a{color:var(--muted)}
   .oth summary{width:36px}
 
   .plat a,.oth summary{height:36px;padding:0 10px}
-  .menu{left:0;right:auto}
   .cards{grid-template-columns:1fr}
   section{padding-top:84px}
   .hero{padding-top:48px}
@@ -227,7 +225,10 @@ footer a{color:var(--muted)}
 }
 @media(max-width:560px){.steps{grid-template-columns:1fr}.top .btn.sm{padding:8px 14px;font-size:13px}}
 @media(max-width:520px){
-  .plat{gap:6px}
+  /* The disclosure can wrap onto a second row. Anchor to the entire strip. */
+  .plat{gap:6px;position:relative}
+  .plat .oth{position:static}
+  .plat .menu{left:0;top:calc(100% + 6px)}
   .plat a,.oth summary{padding:0 9px}
   .wm-spotify{height:16px;width:53px}.wm-apple{height:11px;width:58px}.wm-youtube{height:14px;width:67px}.wm-tidal{height:10px;width:70px}.wm-deezer{height:15px;width:54px}
 }
@@ -469,6 +470,13 @@ footer a{color:var(--muted)}
 
 <script>
 (function(){
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape")return;
+    const menu=e.target.closest("details.oth[open]");
+    if(!menu)return;
+    menu.open=false;
+    menu.querySelector("summary").focus();
+  });
   document.addEventListener("click",function(e){document.querySelectorAll(".oth[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});
   var sel=document.getElementById('f-service');
   document.querySelectorAll('[data-service],[data-opt]').forEach(function(a){
