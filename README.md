@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="docs/hero.png" alt="Wolf Mixing: the website on a desktop browser and on an iPhone" width="100%">
+  <img src="docs/hero.png" alt="Music Production Website: the site on a desktop browser and on an iPhone" width="100%">
 </p>
 
-# Wolf Mixing
+# Music Production Website
 
 My music production and mixing website: custom beats, mixing and mastering, and full song production.
 
-**Live site:** https://benwolf21.github.io/wolf-mixing/
+**Live site:** https://benwolf21.github.io/music-production-website/
 
 
 ## What it does
