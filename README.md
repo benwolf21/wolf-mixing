@@ -6,7 +6,7 @@
 
 My music production and mixing website: custom beats, mixing and mastering, and full song production.
 
-**Live site:** https://benwolf21.github.io/music-production-website/
+**Live site:** https://benwolf21.github.io/wolf-mixing/
 
 
 ## What it does
